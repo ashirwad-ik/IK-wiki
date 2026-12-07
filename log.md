@@ -54,3 +54,9 @@ Verbs: `seed`, `learn`, `fix`, `lint`, `rename`, `archive`.
 ## [2026-11-27] learn | workflow | automation gate — rebase changes SHA; gate re-promote through staging to unblock main merge
 ## [2026-11-27] learn | CLAUDE.md | no chat-session labels (SP1/SP2 etc.) in PRs, commits, Confluence, Jira, Slack
 ## [2026-11-27] learn | services/langfuse + tickets/INV-1073 | full Langfuse implementation playbook (per-product user_id rules, OpenAI drop-in trap, SSM→ECS task-def gotcha, media-upload masking, chat prompts, one project + env+label split); CareerOps tracing code on staging awaiting task-def wiring
+- 2026-12-01 — Re-synced workflows/story-pointing.md with Confluence PM/3146612780 (Applied AI SP examples); content unchanged, date bumped.
+- 2026-12-03 — Added tickets/INV-1188.md (CareerOps golden dataset plan): scope locked to 3 prompts (no OCR), per-field keep/skip table, data sources (BQ `ik-marketing-data` tables 4045 + 5786, scraper table TBD in CareerOps prod Postgres), Metabase MCP connected, decisions + open items.
+
+## [2026-12-04] learn | INV-1188 | Confirmed Career Ops-Prod Postgres (Metabase DB 32) as 3rd source; mapped scraper + resume tables; drafted Madhav extraction request; 7 open items.
+
+## [2026-12-07] archive | INV-1073 + INV-1188 + INV-1235 | CareerOps Langfuse chain closed — INV-1073 Done (PRs #12/#13/#14 merged, #15 rollup), INV-1188 Closed scope-reduced (local CSVs delivered: 150+100+22; Langfuse upload dropped), INV-1235 Won't Do (depends on INV-1188 upload). Driver: CareerOps being superseded by upcoming product revamp. Lineage gotcha surfaced: `resumes_resumerewrite.id` ≠ `resumes_resumeanalysis.id` (two PK namespaces, join via `rr.analysis_id`). Local decrypted PII under `career-ops/data/` to delete after ticket admin. Digest: inbox/2026-12-07-careerops-sunset-tickets-closed.md.

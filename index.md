@@ -40,7 +40,9 @@ Catalog. One line per page. Start here.
 
 - [`tickets/INV-1156.md`](tickets/INV-1156.md) — FE feedback gate on report (V2 PRs #3–#7 merged; prod #8 open; PM redesign may supersede).
 - [`tickets/INV-1157.md`](tickets/INV-1157.md) — BE feedback-status endpoint (prod PR #32 open, QA-verified).
-- [`tickets/INV-1073.md`](tickets/INV-1073.md) — CareerOps → Langfuse tracing + prompts (not started; 5 open questions).
+- [`tickets/INV-1073.md`](tickets/INV-1073.md) — CareerOps → Langfuse tracing + prompts — **DONE 2026-12-07** (career-ops PRs #12 #13 #14, rollup #15).
+- [`tickets/INV-1188.md`](tickets/INV-1188.md) — CareerOps golden dataset — **CLOSED 2026-12-07, scope reduced** (local CSVs delivered; Langfuse upload dropped — CareerOps sunset).
+- [`tickets/INV-1235.md`](tickets/INV-1235.md) — CareerOps Langfuse evals — **WON'T DO 2026-12-07** (depends on INV-1188 upload; CareerOps sunset).
 - [`tickets/INV-1183.md`](tickets/INV-1183.md) — Tab close: native prompt only (fe-v2 PR #22).
 - [`tickets/INV-1185.md`](tickets/INV-1185.md) — "Before you go" card on focus-leave (fe-v2 PR #22).
 - [`tickets/INV-1186.md`](tickets/INV-1186.md) — End-click confirmation below 25% elapsed (fe-v2 PR #22).

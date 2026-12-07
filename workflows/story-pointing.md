@@ -1,6 +1,6 @@
 # Applied AI Story Pointing Guide
 
-> Source: [Confluence — Applied AI story pointing examples](https://uplevel-watch.atlassian.net/wiki/spaces/PM/pages/3146612780/Applied+AI+story+pointing+examples) (PM space). Last synced 2026-11-19.
+> Source: [Confluence — Applied AI story pointing examples](https://uplevel-watch.atlassian.net/wiki/spaces/PM/pages/3146612780/Applied+AI+story+pointing+examples) (PM space). Last synced 2026-12-01.
 
 ## Calibration baseline
 
