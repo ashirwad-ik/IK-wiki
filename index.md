@@ -16,6 +16,7 @@ Catalog. One line per page. Start here.
 
 - [`workflows/release-flow.md`](workflows/release-flow.md) — QA-first release flow, branch-base rule, CI gate, Jira mapping.
 - [`workflows/story-pointing.md`](workflows/story-pointing.md) — Story pointing guide (0.25–3 SP). Source: Confluence PM.
+- [`workflows/ticket-descriptions.md`](workflows/ticket-descriptions.md) — When to update a Jira description; required sections; sizing-justification template; handling the SDLC bot.
 - [`workflows/automation-gate.md`](workflows/automation-gate.md) — The rebase trap: green MR to `main` blocked by E2E gate; why SHAs change on rebase; how to re-promote through staging.
 
 ## Services
@@ -27,6 +28,7 @@ Catalog. One line per page. Start here.
 - [`services/dynamodb.md`](services/dynamodb.md) — Reports + user metadata.
 - [`services/sentry.md`](services/sentry.md) — Error tracking (FE).
 - [`services/langfuse.md`](services/langfuse.md) — LLM observability + prompts (Resume Analyzer done; CareerOps via INV-1073).
+- [`services/metabase.md`](services/metabase.md) — Metabase DB names for AIMI (QA = `Uptest DB`, prod = `Uplevel`) + where to look for logs.
 
 ## Integrations
 

@@ -1,0 +1,71 @@
+# Ticket description cadence (Jira)
+
+How to keep a Jira ticket description honest and stakeholder-readable, from pick-up to close-out. Two mandatory touch-points, same template both times.
+
+Learnt the hard way on the CareerOps sunset tickets (INV-1073 / INV-1234 / INV-1235, 2026-12-07..08): descriptions that only say "we did some work locally" get rejected by the SDLC bot and the maintainer review. Every description must end with a linked artefact (or an explicit "nothing to link") and a sizing justification that cites the official baseline.
+
+## When to touch the description
+
+| Trigger | What to do |
+|---|---|
+| **To Do → In Progress** | Update the description with scope, expected deliverables, and a story-point justification citing the [Applied AI Story Pointing Guide](https://uplevel-watch.atlassian.net/wiki/spaces/PM/pages/3146612780/Applied+AI+story+pointing+examples). Resolve any open SDLC-bot feedback. |
+| **After shipping (or on close-out / Won't Do)** | Revisit the description and the story-point value against actual effort, complexity and scope changes. Explicitly justify any delta from the original estimate. Add a "Delivered-work link" section pointing at the PR / doc / dashboard. |
+
+If scope changes mid-flight, treat it as a mini-close-out: re-run the "after shipping" step at the moment of change, don't wait for the final close.
+
+## Required sections in every description
+
+1. **Scope** — one paragraph. What's in, what's out.
+2. **Expected deliverables** — bullet list. What a reviewer will be able to click when this is done.
+3. **Status** (updated at close) — one line stating the real end state. Scope-reduced / Won't Do / Done end-to-end.
+4. **Related** — links to parent / sibling tickets, upstream PRDs, sibling PRs.
+5. **Delivered-work link (addressing the SDLC bot)** — PR, doc, dashboard, Slack-thread write-up, or an explicit *"nothing to link, closing as Won't Do"*. Never leave this empty if the SDLC bot has already asked.
+6. **Sizing justification** — see template below.
+
+## Sizing-justification template (reusable shape)
+
+Three bullets, same three slots each. Reviewer can one-click every citation.
+
+```markdown
+### Sizing justification — <N> SP (<optional: "not M" / "adjusted from M">)
+
+Reference: [Applied AI Story Pointing Guide](https://uplevel-watch.atlassian.net/wiki/spaces/PM/pages/3146612780/Applied+AI+story+pointing+examples).
+
+* **<Comparator example name>** — <SP band, row, link to the table row>. Assumption printed in the guide: *"<quoted assumption>."* <Why it does or does not fit our work.>
+* **<Second comparator or scope note>** — <same shape>.
+* **<Verdict>** — <lands at X SP because Y>. Delivered as <PR / doc / nothing countable>.
+```
+
+Slot meanings:
+
+| Slot | What goes there | Why it matters |
+|---|---|---|
+| **Reference** | Named guide example + SP + row + anchor link + quoted assumption | Reviewer lands on the exact row being cited — no "trust me" |
+| **Our reality** | File paths, module names, PR numbers | Everything is grep-able / clickable — no hand-waving |
+| **Verdict** | One-line conclusion | Reviewer doesn't have to synthesise it |
+
+## Story-point reduction conventions
+
+- **-1 for scope-cut tickets** where the ticket's code mostly landed but the explicit deliverable (deploy / upload / publish) did not. Example: INV-1234 landed the extraction + cleaning pipeline but not the Langfuse upload → 2 SP → 1 SP.
+- **-1 and often more** when no code shipped at all, only a thinking artefact. Compare against the 0.25 SP row 2 *"Small ad-hoc report"* baseline — a strategy table matches this shape better than a 1 SP coding task. Example: INV-1235 → 1 SP → 0.25 SP.
+- **+1 (hold at the higher band)** when a baseline assumption printed in the guide does not hold (e.g. "Langfuse provisioned" but Langfuse was in fact net-new). Example: INV-1073 held at 3 SP against a nominal 2 SP comparator.
+- **Prefer "Won't Do" over 0 SP** when the ticket genuinely delivered nothing countable.
+
+## Handling the SDLC bot
+
+The SDLC-bot comment ("this ticket is resolved, but nothing it delivered is linked") is addressed in two places:
+
+1. Inside the description, under *Delivered-work link*. Keep the whole picture — PR, doc, or an honest "nothing to link".
+2. As a reply on the bot's own comment. Keep this short: paste the link plus a one-sentence scope note so the link is not misread.
+
+If the ticket delivered nothing countable, say so directly in the reply — reviewers consistently prefer a straight *"no PR, no doc; closing as Won't Do"* over fabricated references.
+
+## Chat-session vocabulary stays out
+
+Per `~/Desktop/IK/AGENTS.md` ("Chat-session context stays in chat"): never let planning labels (`SP1`, "phase 0", "slice A"), first-person bug narratives ("my first list was wrong", "cost one round-trip to catch"), or "as discussed in chat" leak into a Jira description, comment, or sibling PR. Describe the work in the team's own vocabulary, not the scoping vocabulary used to plan it.
+
+## Worked examples
+
+- [INV-1073](../tickets/INV-1073.md) — SP held at 3 SP (vs nominal 2 SP comparator) because the Langfuse-provisioned assumption didn't hold.
+- [INV-1234](../tickets/INV-1234.md) — SP reduced 2 → 1 on scope cut; delivery link is [career-ops#16](https://github.com/ikickstart/career-ops/pull/16).
+- [INV-1235](../tickets/INV-1235.md) — SP reduced 1 → 0.25 because only a strategy table shipped, no code.
