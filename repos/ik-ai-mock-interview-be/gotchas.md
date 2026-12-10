@@ -2,6 +2,27 @@
 
 Running list of surprises. Add dated inline notes freely.
 
+## 🔥 `SessionLayer.get_session()` returns a NEW session per call when no session is injected (2026-12-10, INV-1274)
+
+Outside FastAPI's DI path — e.g. instantiating `WebhookService(db_session=None)` from a background task — `SessionLayer.get_session()` calls `SessionLocal()` on every access. `transaction_scope(session_A)` commits A (nothing was written on it); the repository's UPDATE then runs on session B and is silently rolled back when B is garbage-collected. Symptom: the code runs, logs success, DB shows no change.
+
+**Rule:** any service invoked outside a FastAPI route (background task, lifespan hook, standalone script) must pass an explicit session into the service, and close it in `finally`:
+
+```python
+from database.session_layer import new_session
+session = new_session()
+try:
+    WebhookService(db_session=session).some_batch_job(...)
+finally:
+    session.close()
+```
+
+See `main.py::_run_stuck_interview_sweep` for the canonical pattern.
+
+## 🔥 Batch transactions get poisoned by one locked row (2026-12-10, INV-1274)
+
+Running N UPDATEs inside a single `transaction_scope` means one row that hits `innodb_lock_wait_timeout` rolls back the whole batch — no rows written, Sentry shows one `TimeoutError → OperationalError → OperationalError → DataBaseError` chain. For any sweeper / batch job over rows that might carry zombie locks, open a **separate `transaction_scope` per row** and per-row `except Exception: logger.exception(...); skipped.append(id)` so one bad row only skips itself. See `services/webhook/terminate_session_webhook.py::sweep_stuck_interviews`.
+
 ## 🔥 Branch off `qa`, not `main`
 
 **Discovered 2026-11-20.** `main` is only used for infra / CI batched work (last entries are all `PF-9` CI conversion). Product feature PRs merge **directly to `qa`** on this repo. Branching from `main` picks up every main-only commit your feature doesn't own and makes the PR diff against `qa` look like 171 files / 15k lines when the real change is ~10 files.

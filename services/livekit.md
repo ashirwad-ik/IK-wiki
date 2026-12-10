@@ -52,7 +52,17 @@ Part 1 alone stops ABORTED rows but leaves the candidate reconnecting to a silen
 
 See [`../repos/ik-ai-mock-interview-be/gotchas.md`](../repos/ik-ai-mock-interview-be/gotchas.md) and [`../repos/ai-mock-interview-fe-v2/overview.md`](../repos/ai-mock-interview-fe-v2/overview.md) → "Stay flow + mic cascade".
 
+## `room_finished` delivery gap on ungraceful disconnect (2026-12-10, INV-1274)
+
+`room_finished` is the BE's only end-of-interview signal. It does not always fire on ungraceful disconnects (force-quit the browser, close the laptop, lose network): the AI worker is still a participant so `empty_timeout` never elapses, and if the client dies ungracefully no `disconnect` event is sent. The interview row stays `IN_PROGRESS` with `end_time = NULL` forever — the audit's D-9 ("missing from History") and RP-7 ("0 / 45 min") findings both trace here.
+
+**Backstop shipped (INV-1274):** in-process `asyncio` sweeper on the BE's FastAPI `lifespan`, every 5 min on every replica. Sweeps any `IN_PROGRESS` row past `start_time + scheduled_duration_minutes + 15 min` grace to `ABORTED` via the same atomic `terminate_if_in_progress` guard the webhook uses — race-safe with a late webhook on the same row. Per-row transactions so one locked row doesn't poison the batch. Env vars (optional): `STUCK_INTERVIEW_SWEEP_INTERVAL_SECONDS` (default 300), `STUCK_INTERVIEW_SWEEP_GRACE_MINUTES` (default 15).
+
+**Root-cause fix (not yet shipped):** subscribe the BE to LiveKit's `participant_left` webhook so the close fires within seconds of candidate disconnect regardless of room state. Blocked on LiveKit project / worker-repo access.
+
+See [`../inbox/2026-12-10-stuck-interview-sweeper.md`](../inbox/2026-12-10-stuck-interview-sweeper.md) and [`../tickets/INV-1274.md`](../tickets/INV-1274.md).
+
 ## Open questions
 
 - Confirm FE-side LiveKit secret can be removed (server-side token is the design).
-- Who owns `uplevel-livekit-worker` repo access? Needed to ship Part 2 of the Stay-cascade fix.
+- Who owns `uplevel-livekit-worker` repo access? Needed to ship Part 2 of the Stay-cascade fix **and** the `participant_left` root-cause fix for INV-1274.
