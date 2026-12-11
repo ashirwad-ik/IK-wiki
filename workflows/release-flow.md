@@ -60,7 +60,7 @@ Consequences:
 - If `MIGRATION_CUTOVER` is not `true`, `deploy-qa` runs in shadow mode and the gate does not fire.
 - No production workflow fires the gate. The production PR's gate depends on the QA run (see the flag below).
 
-**Observed:** `automation-testing-gate` is SHA-scoped, QA-flow only. On production PRs it shows "Expected" forever (different SHA from cherry-pick). Needs admin merge/override or the gate owner (Dipen). Unconfirmed whether a production PR's gate can clear from the QA run.
+**Observed:** `automation-testing-gate` is SHA-scoped, QA-flow only. On production PRs it shows "Expected" forever when the production SHA was never on qa (the normal case with cherry-pick onto production). Confirmed 2026-12-11 (INV-1274 PR #68): a production PR built on a **branch whose SHA was recorded as passing on qa** (via Create-a-merge-commit on the qa PR) clears the gate automatically. See the "shared-SHA release" pattern in [`automation-gate.md`](automation-gate.md) for the decision tree (Pattern A: shared SHA; Pattern B: admin merge or revert-and-re-land).
 
 ## Jira status mapping
 

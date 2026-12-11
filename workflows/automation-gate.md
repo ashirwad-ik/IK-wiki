@@ -52,3 +52,36 @@ If you see all three, this is the rebase trap. Do the re-promote through staging
 ## Scope
 
 This document is about the external E2E automation gate guarding `main`. In-repo GitHub Actions (`ci.yml`, `backend-deploy.yml`, `vercel-deploy.yml`) are a separate layer and don't enforce this rule — they check code hygiene and deployments, not E2E coverage.
+
+## AIMI-specific: the cherry-pick trap on production PRs (2026-12-11, INV-1274)
+
+For the AIMI repos (`ik-ai-mock-interview-be`, `ik-ai-mock-interview-fe`), the release flow is **not** `qa → main` with rebase — it's a separate `qa` PR and a separate `production` PR, each with its own branch base (see [`release-flow.md`](release-flow.md)). The gate is still SHA-scoped and still QA-flow only (`deploy-qa`'s `e2e` job is the only thing that fires it in BE; FE's `vercel-deploy` fires it on qa and production, but production never records a pass there either). So if the production PR's tip SHA was never on qa, the gate shows "Expected — Waiting for status to be reported" forever. On the AIMI BE this is the normal case because the production branch is cherry-picked / re-applied onto `origin/production`, which produces a brand-new SHA the gate has never seen.
+
+Two ways to unblock, pick by situation:
+
+### Pattern A — shared-SHA release (preferred for straightforward fixes)
+
+Base one branch on `origin/production`, land the whole change as a **single commit**, PR it to `qa` first with **Create a merge commit** (preserves the branch commit's SHA in qa history), deploy-qa so the gate records a pass against that SHA, then open the production PR from the **same branch**. The gate observes the recorded QA pass for that SHA and clears.
+
+Conditions that must hold for this to work:
+1. The final shape of the fix is known up front (no iterative debugging on qa after the first push).
+2. The qa PR can be merged with **Create a merge commit** (not Squash, which invents a new SHA on qa).
+3. The branch is based on `origin/production`, not `origin/qa` — otherwise the production PR drags qa-only commits into production.
+
+If debugging after the qa deploy forces new commits, this pattern dies: either iterate locally and force-push once (then re-open the qa PR), or fall back to Pattern B.
+
+### Pattern B — admin merge or revert-and-re-land
+
+When Pattern A isn't viable (iterative debugging, multiple qa PRs already merged, squash-only qa, …) you have two exits:
+
+- **Admin merge on the production PR.** Legitimate; ask the manager or repo admin. Not a failure.
+- **Revert the feature from `qa`**, then re-land it as one clean commit following Pattern A. Costs one revert PR and a brief feature-off window on qa, but gives a clean history on both branches. This is what INV-1274 did (PR #66 revert, PRs #67/#68 re-land) after PR #65 was stuck.
+
+### Worked example (INV-1274, 2026-12-10 → 2026-12-11)
+
+- Original mistake: shipped the sweeper as 3 feature commits across 3 qa PRs (#62/#63/#64), then cherry-picked/squashed onto `origin/production` as a 4th brand-new SHA `5e4567b` (PR #65). Gate on #65 was never going to pass — that SHA didn't exist on qa.
+- Fix: PR #66 reverted #62/#63/#64 from qa. New branch `INV-1274-stuck-interview-sweeper` cut off `origin/production` tip, final-shape sweeper copied in as one commit `e4cf74b`. PR #67 landed it on qa with Create a merge commit; deploy-qa recorded the gate pass against `e4cf74b`. PR #68 opened from the same branch to production; gate cleared on the recorded pass; merged.
+
+### Don't adopt as a blanket "always do this"
+
+Pattern A is a workaround for how this gate is wired, not an engineering ideal. The real long-term fix is on the gate itself — compare tree content (or a semantic hash of the diff) instead of binding to a commit SHA, so cherry-picks carry the pass automatically. Worth flagging to the gate owner (Dipen) when raising unrelated infra feedback; it would make both patterns above unnecessary.
