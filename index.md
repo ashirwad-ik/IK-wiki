@@ -10,6 +10,7 @@ Catalog. One line per page. Start here.
 - [`repos/ik-ai-mock-interview-be/integrations.md`](repos/ik-ai-mock-interview-be/integrations.md) — BE external connections.
 - [`repos/ik-ai-mock-interview-be/gotchas.md`](repos/ik-ai-mock-interview-be/gotchas.md) — BE known blockers.
 - [`repos/ai-mock-interview-fe-v2/overview.md`](repos/ai-mock-interview-fe-v2/overview.md) — **Live FE (V2)**: `main`/`qa`, Vercel deploy, exit surfaces, feedback gate.
+- [`repos/ai-mock-interview-fe-v2/gotchas.md`](repos/ai-mock-interview-fe-v2/gotchas.md) — FE traps: Focus Mode z-stacking vs the Sphere IDE overlay, hint index mismatch, the `next dev` e2e nudge.
 - V1 FE archived → [`repos/_archived/ik-ai-mock-interview-fe/`](repos/_archived/ik-ai-mock-interview-fe/) (superseded by V2).
 
 ## Workflows
@@ -50,6 +51,7 @@ Catalog. One line per page. Start here.
 - [`tickets/INV-1186.md`](tickets/INV-1186.md) — End-click confirmation below 25% elapsed (fe-v2 PR #22).
 - [`tickets/INV-1187.md`](tickets/INV-1187.md) — **DONE** · PDC-490 hint feature: candidate-picks picker, score penalty subtracted at report time, consolidated release PRs open (FE #43 → main, BE #59 → production, Worker #33 → main).
 - [`tickets/INV-1274.md`](tickets/INV-1274.md) — LiveKit webhooks not reaching backend: stuck-interview sweeper (in-process asyncio on BE lifespan). **DONE 2026-12-11** (prod PRs #67 qa + #68 production, shared SHA `e4cf74b`).
+- [`tickets/INV-1381.md`](tickets/INV-1381.md) — Focus Mode question/transcript split + hint UX overhaul (origin: normal-view hint-card overlap). **QA-done 2026-12-15**, prod PR #55 → main open (fe-v2 PRs #48–#54 merged to qa). SP 2.
 
 ## Operational
 

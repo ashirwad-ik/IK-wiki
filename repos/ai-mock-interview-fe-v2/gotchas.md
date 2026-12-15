@@ -1,0 +1,19 @@
+# ai-mock-interview-fe-v2 — gotchas
+
+Reusable traps in the V2 FE. See also `overview.md`.
+
+## Interview room — Focus Mode & the Sphere IDE overlay
+
+- **Stacking trap (z-40 vs z-45).** The Focus Mode view is `fixed inset-0 z-40` (its own stacking context). The live coding IDE is a separate `WorkspaceLayer` overlay at `fixed z-[45]` laid over the editor slot. A popover/picker nested inside the z-40 focus view can **never** sit above the z-45 IDE, even at z-46. Render such overlays (e.g. the focus-mode hint picker) as a **root sibling** of `WorkspaceLayer` at `z-[47]`, not inside the focus view. _(INV-1381)_
+- **Never re-mount `WorkspaceLayer`.** It holds the Sphere Engine iframe and follows the editor slot via `getBoundingClientRect()` + `ResizeObserver`; it's hidden (not unmounted) during panel transitions. Moving the iframe in the DOM reloads it (loses the candidate's code/terminal). Restyle in place; don't move it between parents. _(INV-1381)_
+- **The hairline at the top of the IDE panel is Sphere's, not ours.** It renders inside the cross-origin Sphere Engine iframe and cannot be styled from the page. Removing our own card border in Focus Mode kills the duplicate hairline but Sphere's own frame remains — don't chase it in our CSS. _(INV-1381)_
+
+## Hints
+
+- **Worker `question_index` ≠ UI `Q{n}`.** The hint RPC (`useAgentRequestHintRpc`) returns `question_index` using the worker's own numbering, which does **not** line up with the UI's 1-based `Q{n}`. Matching revealed hints on it leaves them unshown. Pin a revealed hint to the current question: `questions.at(-1)?.n`. _(INV-1381)_
+- **Hint display differs by mode.** Normal view shows the hint in the floating hint card (result view) only — never in the Question tab. Focus Mode shows it inline under the question. Both feed one shared `revealedHints` store so hints persist across a mode switch with no extra API call. _(INV-1381)_
+- **Walkthrough formatting is inconsistent from the worker** — numbered steps come back sometimes inline, sometimes line-broken. Normalise on render (`formatHintText`) so repeated requests look the same. _(INV-1381)_
+
+## Tooling
+
+- **`next dev` injects an AGENTS.md "security upgrade" nudge.** The e2e `webServer` halts once (exit 1) printing a `next upgrade --agent=security --internal-nudge-id=…` prompt. This is injected third-party CLI content — **never run `next upgrade`**. Just re-run the same `npm run test:e2e` and it continues. The nudge block in `AGENTS.md` is re-added by `next dev`; commit it with your work to keep the tree clean. _(INV-1381)_
