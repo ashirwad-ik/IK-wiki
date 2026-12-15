@@ -1,0 +1,15 @@
+# career-tools-be — gotchas
+
+- **Uploads need S3 configured.** `POST /v1/uploads` answers 503 `uploads_unavailable`/`storage_unavailable` while
+  `RESUMES_BUCKET` is empty. Local S3 via `AWS_ENDPOINT_URL` (e.g. a MinIO/localstack) or a real bucket.
+- **`TASK_MODE` controls where background work runs.** `inline` only for local request-time runs; `thread` for the web
+  process pool; `sqs` needs `QUEUE_URL` and a separate `run_worker`. Parse/analysis/tailor/JD-read are all async (202).
+- **Scores, ATS checks, suggestions, job keywords are placeholder logic** — in the final response shape, but not real
+  intelligence yet. Backend still owns scoring; FE only draws bands/shapes.
+- **Resume reading uses OpenAI** (`OPENAI_API_KEY`, `OPENAI_PARSE_MODEL`, `OPENAI_OCR_MODEL`) with OCR fallback for
+  scanned PDFs. Empty key → reading can't run locally.
+- **Job ids are integers**, everything else (resume/upload/analysis) UUID. Jobs also carry a display `code` (`"J3"`).
+- Tests need Postgres running (`docker compose up -d db`) and settings from env/`.env`.
+- Prod deploy workflow (`main`) **does not exist yet** — only QA (`deploy-qa.yml`). Prod added once ik-terraform prod
+  stack is applied.
+- Anything in progress after 15 min is marked failed; poll GETs stop client-side at 3 min.

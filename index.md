@@ -2,8 +2,16 @@
 
 Catalog. One line per page. Start here.
 
+## Projects
+
+- [`projects/career-tools.md`](projects/career-tools.md) — **Career Tools (PDC-642)** lead-magnet workspace (Dexity). Hub: scope (resume-first), phases, branches, deploy, artifacts, open questions. Ashirwad owns the Resume FE+integration.
+
 ## Repos
 
+- [`repos/career-tools-fe/overview.md`](repos/career-tools-fe/overview.md) — Career Tools FE: Next.js 16, Vercel, workspace shell + typed API clients built; tool pages are coming-soon stubs.
+- [`repos/career-tools-fe/gotchas.md`](repos/career-tools-fe/gotchas.md) — FE traps: no localhost sign-in, no `@/` in tests, S3 PUT bypasses `apiFetch`, polled background work.
+- [`repos/career-tools-be/overview.md`](repos/career-tools-be/overview.md) — Career Tools BE: Django 5.2 + DRF, Postgres, ECS; resume/jobs/analyses/onboarding endpoints built.
+- [`repos/career-tools-be/gotchas.md`](repos/career-tools-be/gotchas.md) — BE traps: S3/TASK_MODE config, placeholder scoring, OpenAI resume reading, no prod deploy workflow yet.
 - [`repos/ik-ai-mock-interview-be/overview.md`](repos/ik-ai-mock-interview-be/overview.md) — BE: FastAPI, MySQL, Cognito, LiveKit.
 - [`repos/ik-ai-mock-interview-be/architecture.md`](repos/ik-ai-mock-interview-be/architecture.md) — BE components, data flow, request lifecycle.
 - [`repos/ik-ai-mock-interview-be/conventions.md`](repos/ik-ai-mock-interview-be/conventions.md) — BE commit style, PR flow, CI.
@@ -34,6 +42,7 @@ Catalog. One line per page. Start here.
 ## Integrations
 
 - [`integrations/fe-be-contract.md`](integrations/fe-be-contract.md) — FE ↔ BE: URLs, auth, API key, LiveKit handshake.
+- [`integrations/career-tools-contract.md`](integrations/career-tools-contract.md) — Career Tools FE↔BE: resume flow, object shapes, what's not in the contract yet.
 
 ## Environment
 
@@ -52,6 +61,8 @@ Catalog. One line per page. Start here.
 - [`tickets/INV-1187.md`](tickets/INV-1187.md) — **DONE** · PDC-490 hint feature: candidate-picks picker, score penalty subtracted at report time, consolidated release PRs open (FE #43 → main, BE #59 → production, Worker #33 → main).
 - [`tickets/INV-1274.md`](tickets/INV-1274.md) — LiveKit webhooks not reaching backend: stuck-interview sweeper (in-process asyncio on BE lifespan). **DONE 2026-12-11** (prod PRs #67 qa + #68 production, shared SHA `e4cf74b`).
 - [`tickets/INV-1381.md`](tickets/INV-1381.md) — Focus Mode question/transcript split + hint UX overhaul (origin: normal-view hint-card overlap). **QA-done 2026-12-15**, prod PR #55 → main open (fe-v2 PRs #48–#54 merged to qa). SP 2.
+- [`tickets/INV-1291.md`](tickets/INV-1291.md) — Career Tools Resume section FE + integration (Ashirwad). **To Do**, no PR.
+- [`tickets/INV-1292.md`](tickets/INV-1292.md) — Career Tools create-new-resume flow (Ashirwad). **To Do**, no PR.
 
 ## Operational
 
