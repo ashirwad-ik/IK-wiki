@@ -57,6 +57,10 @@ For AIMI, Metabase answers most "did X save?" questions faster than Elastic:
 
 MySQL gotchas: `rows` is a reserved word; use `row_count` or backticks. `created_at` is in UTC.
 
+## Key dashboards
+
+- **AIMI Product Health (prod, stakeholder-facing)** — [metabase.interviewkickstart.com/dashboard/381](https://metabase.interviewkickstart.com/dashboard/381?date_range=past13days~&source=Web) · dashboard id `381`. The most important production dashboard: health ratings, content & quality, difficulty / round / topic / source splits, learners-vs-leads-vs-guests. Stakeholders read this for product status. Default view is Web source over past 13 days. Use this as the first stop whenever asked about AIMI production health, quality, or round-level trends. Tabs include `26 - Content & Quality`. Filters: `date_range`, `difficulty`, `learners___leads___guests`, `round`, `source`, `topic`, `tab`.
+
 ## Related
 
 - [[fe-be-contract]] — how FE / BE / worker connect.
