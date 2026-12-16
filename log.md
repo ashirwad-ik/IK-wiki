@@ -2,6 +2,8 @@
 
 Append-only. One line per event. Format: `## [YYYY-MM-DD] <verb> | <scope> | <subject>`.
 
+## [2026-12-17] handoff | INV-1291 | Session digest for fresh agent: worktree state, uncommitted artifact-style editor rewrite, QA parser blocker, user UI rule → `tickets/INV-1291-session-2026-12-17.md` | INV-1291
+
 Verbs: `seed`, `learn`, `fix`, `lint`, `rename`, `archive`.
 
 ---
@@ -74,3 +76,5 @@ Verbs: `seed`, `learn`, `fix`, `lint`, `rename`, `archive`.
 ## [2026-12-15] index | career-tools | Fresh index of Career Tools (PDC-642): project hub, both repos, FE↔BE contract, INV-1291/1292 | PDC-642
 ## [2026-12-16] ingest | career-tools-fe | Resume matched to prototype; Jobs/Roadmap/Salary pages built (uncommitted)
 ## [2026-12-16] update | career-tools-fe | Resume-only worktree career-tools-fe-resume for QA; full work kept in original
+
+## [2026-12-17] ship | career-tools-fe | INV-1291 Resume editor + Target Context UI → PR #8 to qa. Per-line editing (summary/bullet/skills in own card), shared Copy suggestion cards, "Issues to fix" default view, per-bullet/per-header Work Experience, library + selector + sizing polish. Entry-scoped bullet-id fix (contract §9). Local-only dev mocks (mock-resumes/mock-analyses) gated by NEXT_PUBLIC_DEV_MOCK_RESUMES + compile-time flag = dead code in QA/prod. Local reading doc docs/resume-ui-reference.local.md deliberately NOT pushed. BE gaps flagged in-UI: PDF export + PDF/Word JD parse. Verified tsc/eslint/prettier, Vitest 120/120, next build. Digest: inbox/2026-12-17-INV-1291-resume-editor-pr8.md.
