@@ -8,7 +8,7 @@ Catalog. One line per page. Start here.
 
 ## Repos
 
-- [`repos/career-tools-fe/overview.md`](repos/career-tools-fe/overview.md) — Career Tools FE: Next.js 16, Vercel, workspace shell + typed API clients built; tool pages are coming-soon stubs.
+- [`repos/career-tools-fe/overview.md`](repos/career-tools-fe/overview.md) — Career Tools FE: Next.js 16, Vercel, workspace shell + typed API clients. Resume, Jobs, Roadmap, Salary pages built 2026-12-16 (uncommitted; see inbox/2026-12-16-career-tools-fe-pages-built.md).
 - [`repos/career-tools-fe/gotchas.md`](repos/career-tools-fe/gotchas.md) — FE traps: no localhost sign-in, no `@/` in tests, S3 PUT bypasses `apiFetch`, polled background work.
 - [`repos/career-tools-be/overview.md`](repos/career-tools-be/overview.md) — Career Tools BE: Django 5.2 + DRF, Postgres, ECS; resume/jobs/analyses/onboarding endpoints built.
 - [`repos/career-tools-be/gotchas.md`](repos/career-tools-be/gotchas.md) — BE traps: S3/TASK_MODE config, placeholder scoring, OpenAI resume reading, no prod deploy workflow yet.
