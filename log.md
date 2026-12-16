@@ -73,3 +73,4 @@ Verbs: `seed`, `learn`, `fix`, `lint`, `rename`, `archive`.
 
 ## [2026-12-15] index | career-tools | Fresh index of Career Tools (PDC-642): project hub, both repos, FE↔BE contract, INV-1291/1292 | PDC-642
 ## [2026-12-16] ingest | career-tools-fe | Resume matched to prototype; Jobs/Roadmap/Salary pages built (uncommitted)
+## [2026-12-16] update | career-tools-fe | Resume-only worktree career-tools-fe-resume for QA; full work kept in original

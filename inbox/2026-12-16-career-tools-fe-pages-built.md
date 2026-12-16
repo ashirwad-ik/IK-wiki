@@ -29,3 +29,8 @@ Repo: `career-tools-fe`, branch `career-tools-resume-frontend-integration` (INV-
 
 ## Open
 - Commit not yet approved by user. Flip `src/config/tools.ts` statuses from `coming-soon` when ready. Consider ToolPage `title/subtitle` props and setting tool colour on dialogs.
+
+## Update — two worktrees (2026-12-16)
+- **Full work** stays in `~/Desktop/IK/code/carrer-tools/career-tools-fe` (branch `career-tools-resume-frontend-integration`, uncommitted): Resume + Jobs (finder/tracker/experiences) + Roadmap + Salary + `src/sample-data/*` + local dev-auth bypass in `session-provider.tsx`.
+- **Resume-only worktree** for QA testing: `~/Desktop/IK/code/carrer-tools/career-tools-fe-resume` (branch `career-tools-resume-section`, from `0c63705`, uncommitted). Contains Resume Overview, Create/Edit Resume, shared navbar/page-header/ToolPage, dialog scrim fix, globals.css tokens, resume hooks + tests. Jobs/Roadmap/Salary/LinkedIn reverted to committed "coming soon" stubs; no sample data; no auth bypass (real sign-in + QA API vars via user's `.env.local`). tsc/eslint/prettier/119 tests pass; build not run (needs env).
+- Nothing pushed (no write access for `ashirwad-ik`). The Resume-only branch is the one meant to reach QA.
