@@ -61,7 +61,7 @@ Catalog. One line per page. Start here.
 - [`tickets/INV-1187.md`](tickets/INV-1187.md) — **DONE** · PDC-490 hint feature: candidate-picks picker, score penalty subtracted at report time, consolidated release PRs open (FE #43 → main, BE #59 → production, Worker #33 → main).
 - [`tickets/INV-1274.md`](tickets/INV-1274.md) — LiveKit webhooks not reaching backend: stuck-interview sweeper (in-process asyncio on BE lifespan). **DONE 2026-12-11** (prod PRs #67 qa + #68 production, shared SHA `e4cf74b`).
 - [`tickets/INV-1381.md`](tickets/INV-1381.md) — Focus Mode question/transcript split + hint UX overhaul (origin: normal-view hint-card overlap). **QA-done 2026-12-15**, prod PR #55 → main open (fe-v2 PRs #48–#54 merged to qa). SP 2.
-- [`tickets/INV-1291.md`](tickets/INV-1291.md) — Career Tools Resume section FE + integration (Ashirwad). **In Progress** (PR #5 merged; PR #8 open to `qa`: editor + Target Context UI, local-only mocks).
+- [`tickets/INV-1291.md`](tickets/INV-1291.md) — Career Tools Resume section FE + integration (Ashirwad). **In Progress** (PR #8 merged to `qa`; PR #10 open: editor + Target Context polish; feature backlog on the ticket).
   - [`tickets/INV-1291-session-2026-12-17.md`](tickets/INV-1291-session-2026-12-17.md) — fresh-agent handoff: current worktree state, in-flight uncommitted work (artifact-style editor rewrite, sticky layout, MoreTools placement, mock resumes, target-context page), QA parser blocker, standing user rules.
 - [`tickets/INV-1292.md`](tickets/INV-1292.md) — Career Tools create-new-resume flow (Ashirwad). **To Do**, no PR.
 
