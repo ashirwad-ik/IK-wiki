@@ -63,6 +63,8 @@ Known conflicts to settle before those phases: experience moderation (pre-approv
 
 - FE current checkout: `INV-1301-career-tools-workspace` (the workspace skeleton + typed API clients + approach doc).
   Base the Resume-section branch off this. Also present: `origin/qa`, `origin/main`, `PDC-642-starter/-auth/-commit-lint`.
+- Resume-section work lives on `career-tools-resume-section` (base `qa`, worktree `career-tools-fe-resume`): PR #5
+  merged; **PR #8 → `qa` open** (2026-12-17, editor + Target Context UI — [INV-1291](../tickets/INV-1291.md)).
 - BE current checkout: `INV-1312-CareerTools-qa`. Also: `INV-1309/-1351`, `origin/qa`, `origin/main`.
 
 ## Artifacts (source material — read via connectors, do not web-fetch)
