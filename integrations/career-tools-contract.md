@@ -26,6 +26,9 @@ Errors: 400 `{"<field>":["msg"]}`; 400/404/409/503 `{"detail","code"}` (switch o
 6. Tailor: `POST /v1/resumes/{id}/tailor` with `job_id` → tailored copy (base unchanged).
 7. Job analysis: `POST /v1/analyses` (`job_match`) on the tailored resume → poll, apply, PUT.
 8. Library: `GET /v1/resumes?kind=base|tailored`, `/copies`, `PATCH` (rename/target role), `/primary`, DELETE, `/tailor`.
+9. PDF download: `GET /v1/resumes/{id}/pdf` renders the saved resume and returns a signed `url` plus `expires_at`.
+   The frontend client and backend route exist. The renderer takes plain resume text and would need support for inline
+   bold, clickable spans and any link icons required in the PDF.
 
 ## Objects (key fields)
 

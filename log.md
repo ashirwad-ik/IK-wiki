@@ -6,6 +6,9 @@ Append-only. One line per event. Format: `## [YYYY-MM-DD] <verb> | <scope> | <su
 
 Verbs: `seed`, `learn`, `fix`, `lint`, `rename`, `archive`.
 
+## [2026-12-22] learn | career-tools-fe | INV-1291 QA delivery through PR #16 and inline formatting follow-up
+## [2026-12-22] lint | career-tools-fe | Reconciled stale PR status and PDF export notes with GitHub and the checked-in routes
+
 ---
 
 ## [2026-11-08] seed | wiki | initial scaffold + routing rules
