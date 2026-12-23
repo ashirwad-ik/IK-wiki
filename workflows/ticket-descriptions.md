@@ -64,6 +64,19 @@ If the ticket delivered nothing countable, say so directly in the reply — revi
 
 Per `~/Desktop/IK/AGENTS.md` ("Chat-session context stays in chat"): never let planning labels (`SP1`, "phase 0", "slice A"), first-person bug narratives ("my first list was wrong", "cost one round-trip to catch"), or "as discussed in chat" leak into a Jira description, comment, or sibling PR. Describe the work in the team's own vocabulary, not the scoping vocabulary used to plan it.
 
+## Ticket-readiness pattern (what makes a ticket "well-written")
+
+Before work starts, a Jira description should survive the SDLC readiness bot's check without a follow-up comment. The bot (and any reviewer) checks for four things — write them in, don't wait to be asked:
+
+1. **What does this ticket deliver?** Name the exact sub-items/bugs/deliverables *this* ticket fixes — by their own ids if they have any (e.g. "Delivers: US-7, US-8, F-5"). If the ticket only *tracks* a larger list (a audit/umbrella ticket covering many issues), say plainly which subset is in scope here versus merely catalogued for later.
+2. **How will we know it's done?** A concrete, checkable condition — "each listed item no longer reproduces on QA," not "it's fixed."
+3. **What's out of scope?** Name the sibling/separate tickets that cover the rest, so a reviewer doesn't wonder whether you forgot something.
+4. **What's the approach?** One or two lines on how the in-scope items will be grouped and worked (e.g. "FE items in one PR, worker/prompt items in another") — enough to orient a reviewer, not a full plan.
+
+This applies at any size: a single bug ticket answers all four in a sentence each; an umbrella/audit ticket (many sub-items rolled under one parent, each with its own id) needs it most, since "delivers" is exactly where readers get lost without an explicit subset.
+
+Keep this pattern generic — don't copy a specific ticket's wording into a new one; restate the four answers for the ticket at hand.
+
 ## Worked examples
 
 - [INV-1073](../tickets/INV-1073.md) — SP held at 3 SP (vs nominal 2 SP comparator) because the Langfuse-provisioned assumption didn't hold.
