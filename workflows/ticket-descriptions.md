@@ -60,6 +60,23 @@ The SDLC-bot comment ("this ticket is resolved, but nothing it delivered is link
 
 If the ticket delivered nothing countable, say so directly in the reply — reviewers consistently prefer a straight *"no PR, no doc; closing as Won't Do"* over fabricated references.
 
+## Clean ticket description — section order (reference: INV-1436)
+
+[INV-1436](../tickets/INV-1436.md) is the model description: a reader can see the problem, the boundaries, the evidence and the sizing without opening the code. Use this order (it supersedes the shorter "Required sections" list above when writing a full description; the same content, in reading order):
+
+1. **User story** — "As a <user>, I want <outcome> so that <value>", then the **problem** with a short repro (numbered steps) and the root cause in one paragraph.
+2. **One block per problem** when a single ticket covers several (e.g. "Problem / repro 1", "Problem / repro 2"), each with its own repro and finding. If an item turned out not reproducible, say so and keep it as a closing verification, not an open defect.
+3. **Scope (in)**, **Scope (out)**, **Definition of done** — in that order. Out-of-scope names what is deliberately untouched (other repos, vendor templates, adjacent behaviour). Definition of done is checkable on QA, one bullet per condition.
+4. **Work done / proof**:
+   - Code changes: file path and what changed, one line each.
+   - For anything verified through real interviews or runs, a small table of the real records (interview id, round/topic, length, status, which finding it evidences), read from the QA Metabase DB (`Uptest DB`, read-only, aggregates and ids only, never personal data or file names). It lets stakeholders confirm the value against real rows.
+   - Proof screenshots: a heading/title per screenshot saying what it shows, with the interview id at the top where one applies. The assistant writes the titles and leaves the images; the human pastes the screenshots (screenshots are never ingested by an agent).
+5. **Delivered-work link** — QA PRs and the final production PR. If the final PR is not raised or linked yet, leave that line empty/"link once raised"; the human fills it in.
+6. **Status** — one line with the real end state.
+7. **Sizing justification** — the template above, naming the original estimate, why the delivered scope moved it (or not), the band matched, the upper band ruled out, and the verdict.
+
+Keep it in the team's vocabulary (see "Chat-session vocabulary stays out"). Do not copy a specific ticket's wording; restate the sections for the ticket at hand.
+
 ## Chat-session vocabulary stays out
 
 Per `~/Desktop/IK/AGENTS.md` ("Chat-session context stays in chat"): never let planning labels (`SP1`, "phase 0", "slice A"), first-person bug narratives ("my first list was wrong", "cost one round-trip to catch"), or "as discussed in chat" leak into a Jira description, comment, or sibling PR. Describe the work in the team's own vocabulary, not the scoping vocabulary used to plan it.
