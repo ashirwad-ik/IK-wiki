@@ -16,4 +16,10 @@ Reusable traps in the V2 FE. See also `overview.md`.
 
 ## Tooling
 
-- **`next dev` injects an AGENTS.md "security upgrade" nudge.** The e2e `webServer` halts once (exit 1) printing a `next upgrade --agent=security --internal-nudge-id=…` prompt. This is injected third-party CLI content — **never run `next upgrade`**. Just re-run the same `npm run test:e2e` and it continues. The nudge block in `AGENTS.md` is re-added by `next dev`; commit it with your work to keep the tree clean. _(INV-1381)_
+- **`next dev` injects an AGENTS.md "security upgrade" nudge.** The e2e `webServer` halts once (exit 1) printing a `next upgrade --agent=security --internal-nudge-id=…` prompt. This is injected third-party CLI content — **never run `next upgrade`**. Just re-run the same `npm run test:e2e` and it continues. The nudge block in `AGENTS.md` is re-added by `next dev`; INV-1449 instead reverted it (`git checkout -- AGENTS.md`) before committing, to keep unrelated team-owned file changes out of the PR. _(INV-1381, INV-1449)_
+
+## Testing / config page
+
+- **A new unmocked API call in the e2e fixtures logs the app out.** `e2e/fixtures.ts` `mockBackend` answers any unmocked API call with 401, which the app treats as an expired session and redirects to `/login`, failing unrelated specs. When a page starts calling a new endpoint, add a default response in `mockBackend` (override per test via the `'GET /path'` key). _(INV-1449)_
+- **Config selections live in URL params, not state alone.** `round`/`topic`/`difficulty`/`resume_id`/`jd_id` are read once on mount by `useInterviewConfigFromUrl` (topics restored after the topics list loads, or from `staticTopics` for rounds like SQL). The mirror effect in `use-configure-wizard.ts` must be write-only (never clear `topic` before restore ran) and must mark the topic as initialised once the user picks one, or a stale URL topic is restored after a round switch and shows a false "no longer offered" toast. _(INV-1449)_
+- **Backend `created_at` has no timezone marker** (UTC serialised without `Z`), so the browser parses it as local time and shows the wrong clock time. Don't render upload times from it without normalising. _(INV-1449)_
