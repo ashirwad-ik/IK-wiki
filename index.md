@@ -66,6 +66,7 @@ Catalog. One line per page. Start here.
 - [`inbox/2026-12-22-inv-1291-resume.md`](inbox/2026-12-22-inv-1291-resume.md) — Resume QA delivery and inline formatting follow-up.
 - [`tickets/INV-1291.md`](tickets/INV-1291.md) — Career Tools Resume section FE + integration (Ashirwad). QA delivery through PR #16, plus the inline formatting backlog.
   - [`tickets/INV-1291-session-2026-12-17.md`](tickets/INV-1291-session-2026-12-17.md) — fresh-agent handoff: current worktree state, in-flight uncommitted work (artifact-style editor rewrite, sticky layout, MoreTools placement, mock resumes, target-context page), QA parser blocker, standing user rules.
+- [`tickets/INV-1273.md`](tickets/INV-1273.md) — Career Tools Network jobs from Up Level (Ashirwad). Backend PR open to `qa`; the Up Level feed is not built yet.
 - [`tickets/INV-1292.md`](tickets/INV-1292.md) — Career Tools create-new-resume flow (Ashirwad). **To Do**, no PR.
 
 ## Operational
