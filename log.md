@@ -102,3 +102,5 @@ Verbs: `seed`, `learn`, `fix`, `lint`, `rename`, `archive`.
 ## [2026-12-24] update | tickets/INV-1273 | Up Level live jobs feed: uplevel PR 523 open to qa; QA key and deploy steps recorded.
 
 ## [2026-12-24] learn | uplevel | New page: manual QA deploy, settings from Parameter Store at build time, internal endpoint pattern, local testing limits.
+
+## [2026-12-24] ship | career-tools-be, uplevel | INV-1273: live jobs feed and its QA defaults are on QA.
