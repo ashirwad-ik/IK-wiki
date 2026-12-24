@@ -96,3 +96,5 @@ Verbs: `seed`, `learn`, `fix`, `lint`, `rename`, `archive`.
 ## [2026-12-24] update | tickets | AIMI QA audit umbrella renumbered INV-1248 -> INV-1463 (content unchanged, moved because of story-point spill). Updated parent refs in tickets/INV-1436.md and INV-1449.md. Older INV-1248 mentions from 2026-12-11 (INV-1274 era) left as-is: a different, earlier umbrella.
 
 ## [2026-12-24] update | tickets/INV-1273 | Network jobs from Up Level: backend PR open to qa, decisions and open items recorded.
+
+## [2026-12-24] investigate | tickets/INV-1273 | Network jobs on QA shows 0: backend and frontend are fine, the Up Level feed is not built yet. Reproduced locally with the QA code of both repos.
