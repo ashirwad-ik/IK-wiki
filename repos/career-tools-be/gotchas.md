@@ -13,3 +13,6 @@
 - Prod deploy workflow (`main`) **does not exist yet** — only QA (`deploy-qa.yml`). Prod added once ik-terraform prod
   stack is applied.
 - Anything in progress after 15 min is marked failed; poll GETs stop client-side at 3 min.
+- **Job board sync has no scheduler.** `jobs/career_ops.py` refreshes when someone opens the board (`refresh_if_due`), and deletes jobs that closed at the source (`Resume.job` becomes null).
+- **Match score depends on `Job.keywords`.** One keyword gives either 35 or 98, so synced jobs need keywords from the description too, not only the source's skill tags.
+- **Network jobs on QA are samples** from `seed_demo_jobs` (`demo-*`). Up Level source notes: [inbox/2026-12-24](../../inbox/2026-12-24-network-jobs-from-uplevel.md).

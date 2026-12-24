@@ -62,6 +62,7 @@ Catalog. One line per page. Start here.
 - [`tickets/INV-1274.md`](tickets/INV-1274.md) — LiveKit webhooks not reaching backend: stuck-interview sweeper (in-process asyncio on BE lifespan). **DONE 2026-12-11** (prod PRs #67 qa + #68 production, shared SHA `e4cf74b`).
 - [`tickets/INV-1449.md`](tickets/INV-1449.md) — Guest reload persistence + recent-resume dropdown (US-7/US-8): BE `GET /documents`, FE picker; prod PRs BE #75, FE #59 open; SP 1.
 - [`tickets/INV-1381.md`](tickets/INV-1381.md) — Focus Mode question/transcript split + hint UX overhaul (origin: normal-view hint-card overlap). **QA-done 2026-12-15**, prod PR #55 → main open (fe-v2 PRs #48–#54 merged to qa). SP 2.
+- [`inbox/2026-12-24-network-jobs-from-uplevel.md`](inbox/2026-12-24-network-jobs-from-uplevel.md) — Up Level jobs as the source for Career Tools Network jobs: APIs, data, existing sync pattern.
 - [`inbox/2026-12-22-inv-1291-resume.md`](inbox/2026-12-22-inv-1291-resume.md) — Resume QA delivery and inline formatting follow-up.
 - [`tickets/INV-1291.md`](tickets/INV-1291.md) — Career Tools Resume section FE + integration (Ashirwad). QA delivery through PR #16, plus the inline formatting backlog.
   - [`tickets/INV-1291-session-2026-12-17.md`](tickets/INV-1291-session-2026-12-17.md) — fresh-agent handoff: current worktree state, in-flight uncommitted work (artifact-style editor rewrite, sticky layout, MoreTools placement, mock resumes, target-context page), QA parser blocker, standing user rules.

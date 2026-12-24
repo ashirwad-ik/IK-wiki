@@ -91,3 +91,4 @@ Verbs: `seed`, `learn`, `fix`, `lint`, `rename`, `archive`.
 ## [2026-12-24] ship | ai-mock-interview-fe-v2 + ik-ai-mock-interview-be | INV-1449 reload persistence + recent-resume dropdown: BE #72 qa merged, #75 production open; FE #56-#58 qa merged, #59 main open. SP 0.25 -> 1. Added tickets/INV-1449.md, fe-v2 gotchas (e2e unmocked 401, URL-param restore, UTC timestamps), and the Update-branch trap to workflows/automation-gate.md (INV-1436 #71 fixed via no-op qa PR #76).
 
 ## [2026-12-24] learn | workflows/ticket-descriptions | Added the clean-description section order (user story/problem, per-problem blocks, scope in/out + DoD, work done + proof with Metabase interview table and titled screenshot slots, delivered-work links, status, sizing) with INV-1436 as the reference.
+## [2026-12-24] investigate | career-tools-be, uplevel | Up Level jobs as the source for Network jobs
