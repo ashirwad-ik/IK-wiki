@@ -100,3 +100,5 @@ Verbs: `seed`, `learn`, `fix`, `lint`, `rename`, `archive`.
 ## [2026-12-24] investigate | tickets/INV-1273 | Network jobs on QA shows 0: backend and frontend are fine, the Up Level feed is not built yet. Reproduced locally with the QA code of both repos.
 
 ## [2026-12-24] update | tickets/INV-1273 | Up Level live jobs feed: uplevel PR 523 open to qa; QA key and deploy steps recorded.
+
+## [2026-12-24] learn | uplevel | New page: manual QA deploy, settings from Parameter Store at build time, internal endpoint pattern, local testing limits.

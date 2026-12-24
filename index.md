@@ -20,6 +20,7 @@ Catalog. One line per page. Start here.
 - [`repos/ai-mock-interview-fe-v2/overview.md`](repos/ai-mock-interview-fe-v2/overview.md) — **Live FE (V2)**: `main`/`qa`, Vercel deploy, exit surfaces, feedback gate.
 - [`repos/ai-mock-interview-fe-v2/gotchas.md`](repos/ai-mock-interview-fe-v2/gotchas.md) — FE traps: Focus Mode z-stacking vs the Sphere IDE overlay, hint index mismatch, the `next dev` e2e nudge.
 - V1 FE archived → [`repos/_archived/ik-ai-mock-interview-fe/`](repos/_archived/ik-ai-mock-interview-fe/) (superseded by V2).
+- [`repos/uplevel/gotchas.md`](repos/uplevel/gotchas.md) — Up Level core app: QA deploy is manual, where settings come from, internal endpoints, local testing.
 
 ## Workflows
 
