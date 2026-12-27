@@ -107,3 +107,4 @@ Verbs: `seed`, `learn`, `fix`, `lint`, `rename`, `archive`.
 
 ## [2026-12-28] ship | career-tools-fe, career-tools-be | INV-1248: resume rich text on qa; production PRs FE #25, BE #15 (own commits only)
 ## [2026-12-28] ship | ai-mock-interview-fe-v2 | INV-1467: /connect QR login on QA (#60, #61); prod draft #62 waiting on prod auth + mobile e2e
+## [2026-12-28] lint | wiki | fix INV-1467 index indent; remove INV-1464 index line committed by mistake (page not committed yet)
