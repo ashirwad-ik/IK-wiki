@@ -16,3 +16,5 @@
 - **Job ids are integers** (with a display `code` like `"J3"`); resume/upload/analysis ids are UUIDs.
 - CORS: the backend must list the FE origin (QA domains + local ones) or every API call fails.
 - Prettier is strict in CI (no semicolons, single quotes, 120 cols) — run `/check` before committing.
+- **Org commit lint:** branch name must be a ticket id (`INV-123`) or qa/main/staging, and every commit subject needs a ticket id. Name feature branches after the ticket.
+- **`main` is nearly empty (README only, as of 2026-12-28).** A PR to `main` with only feature commits can't build on Vercel until the setup/sign-in and workspace PRs land.

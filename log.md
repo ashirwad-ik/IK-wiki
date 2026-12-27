@@ -104,3 +104,5 @@ Verbs: `seed`, `learn`, `fix`, `lint`, `rename`, `archive`.
 ## [2026-12-24] learn | uplevel | New page: manual QA deploy, settings from Parameter Store at build time, internal endpoint pattern, local testing limits.
 
 ## [2026-12-24] ship | career-tools-be, uplevel | INV-1273: live jobs feed and its QA defaults are on QA.
+
+## [2026-12-28] ship | career-tools-fe, career-tools-be | INV-1248: resume rich text on qa; production PRs FE #25, BE #15 (own commits only)
