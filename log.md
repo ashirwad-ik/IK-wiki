@@ -106,3 +106,4 @@ Verbs: `seed`, `learn`, `fix`, `lint`, `rename`, `archive`.
 ## [2026-12-24] ship | career-tools-be, uplevel | INV-1273: live jobs feed and its QA defaults are on QA.
 
 ## [2026-12-28] ship | career-tools-fe, career-tools-be | INV-1248: resume rich text on qa; production PRs FE #25, BE #15 (own commits only)
+## [2026-12-28] ship | ai-mock-interview-fe-v2 | INV-1467: /connect QR login on QA (#60, #61); prod draft #62 waiting on prod auth + mobile e2e

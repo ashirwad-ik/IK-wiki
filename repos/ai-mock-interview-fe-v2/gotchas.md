@@ -23,3 +23,9 @@ Reusable traps in the V2 FE. See also `overview.md`.
 - **A new unmocked API call in the e2e fixtures logs the app out.** `e2e/fixtures.ts` `mockBackend` answers any unmocked API call with 401, which the app treats as an expired session and redirects to `/login`, failing unrelated specs. When a page starts calling a new endpoint, add a default response in `mockBackend` (override per test via the `'GET /path'` key). _(INV-1449)_
 - **Config selections live in URL params, not state alone.** `round`/`topic`/`difficulty`/`resume_id`/`jd_id` are read once on mount by `useInterviewConfigFromUrl` (topics restored after the topics list loads, or from `staticTopics` for rounds like SQL). The mirror effect in `use-configure-wizard.ts` must be write-only (never clear `topic` before restore ran) and must mark the topic as initialised once the user picks one, or a stale URL topic is restored after a round switch and shows a false "no longer offered" toast. _(INV-1449)_
 - **Backend `created_at` has no timezone marker** (UTC serialised without `Z`), so the browser parses it as local time and shows the wrong clock time. Don't render upload times from it without normalising. _(INV-1449)_
+
+## Scan-to-log-in (/connect)
+
+- **Device-link contract has undocumented required fields.** Sentinel create needs `product`; scan needs `environment`; approve needs `context`. The QA Swagger (`/api/docs/`) 404s from outside, so read the 400 error body. _(INV-1467)_
+- **A web `access_token` cookie works as the Bearer for scan/approve** when testing without the mobile app; copy a fresh one from a logged-in window (stale ones give `Token has expired`). _(INV-1467)_
+- **Playwright reuses whatever is on :3000.** If another checkout's dev server holds it, run `PORT=3100 npx playwright test`; `mockBackend` only skips port 3000, and two specs (`auth-redirect` login, `public` session state) fail on other ports regardless of the change. _(INV-1467)_
