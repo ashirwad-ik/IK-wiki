@@ -110,3 +110,4 @@ Verbs: `seed`, `learn`, `fix`, `lint`, `rename`, `archive`.
 ## [2026-12-28] lint | wiki | fix INV-1467 index indent; remove INV-1464 index line committed by mistake (page not committed yet)
 ## [2026-12-28] ship | uplevel, career-tools-be | INV-1273: production PRs for Up Level's jobs feed (uplevel #535) and Network jobs (career-tools-be #17, own commit only, waits on the jobs app)
 - 2026-12-28 INV-1449: BE prod PR #75 replaced by clean cherry-pick #78 via qa #77; documented BEHIND-blocks-merge on BE production.
+## [2026-12-28] lint | tickets/INV-1436, INV-1449 | Production PRs (BE #71, BE #78, FE #59) confirmed merged on GitHub; status lines updated.
