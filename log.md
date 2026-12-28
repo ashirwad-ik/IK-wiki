@@ -109,3 +109,4 @@ Verbs: `seed`, `learn`, `fix`, `lint`, `rename`, `archive`.
 ## [2026-12-28] ship | ai-mock-interview-fe-v2 | INV-1467: /connect QR login on QA (#60, #61); prod draft #62 waiting on prod auth + mobile e2e
 ## [2026-12-28] lint | wiki | fix INV-1467 index indent; remove INV-1464 index line committed by mistake (page not committed yet)
 ## [2026-12-28] ship | uplevel, career-tools-be | INV-1273: production PRs for Up Level's jobs feed (uplevel #535) and Network jobs (career-tools-be #17, own commit only, waits on the jobs app)
+- 2026-12-28 INV-1449: BE prod PR #75 replaced by clean cherry-pick #78 via qa #77; documented BEHIND-blocks-merge on BE production.

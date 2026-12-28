@@ -71,6 +71,7 @@ Catalog. One line per page. Start here.
 - [`tickets/INV-1248.md`](tickets/INV-1248.md) — Resume bold text, profile links, project GitHub link (Ashirwad). On `qa`; production PRs FE #25, BE #15.
 - [`tickets/INV-1273.md`](tickets/INV-1273.md) — Career Tools Network jobs from Up Level (Ashirwad). Backend PR open to `qa`; the Up Level feed is not built yet.
 - [`tickets/INV-1292.md`](tickets/INV-1292.md) — Career Tools create-new-resume flow (Ashirwad). **To Do**, no PR.
+- [`tickets/INV-1464.md`](tickets/INV-1464.md) — Deploy report-generation Lambda fix for code spilling between interviews (B2/D-8). Code confirmed fixed, not yet deployed to QA/prod. Supersedes INV-1230/INV-1273 numbering.
 
 ## Operational
 

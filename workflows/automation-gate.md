@@ -88,6 +88,8 @@ A production PR can show "This branch is out-of-date with the base branch" when 
 
 If it was already clicked (INV-1436 #71): open a PR from the same branch into `qa`, merge it with Create a merge commit, wait for deploy-qa to record the pass for that tip, and the production PR clears with no new commits. The qa PR may list production's commits as +/- lines; if `qa` already has the same content under other SHAs the net change is empty (check with `git merge-tree --write-tree origin/qa <branch>` and diff against qa's tree). Reviewer approval does not satisfy the gate; only an admin override would.
 
+BE `production` *does* block merging while BEHIND (merge button greyed; classic protection not readable without admin, ruleset shows strict=false, so trust the PR's `mergeStateStatus`). Clean route used for INV-1449 (2026-12-28): new branch off current `origin/production`, cherry-pick the single commit (verify identical `git patch-id`), qa PR with merge commit, deploy-qa, production PR from same branch → gate green + CLEAN; close the old PR with a link.
+
 ### Don't adopt as a blanket "always do this"
 
 Pattern A is a workaround for how this gate is wired, not an engineering ideal. The real long-term fix is on the gate itself — compare tree content (or a semantic hash of the diff) instead of binding to a commit SHA, so cherry-picks carry the pass automatically. Worth flagging to the gate owner (Dipen) when raising unrelated infra feedback; it would make both patterns above unnecessary.
