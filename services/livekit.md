@@ -62,6 +62,10 @@ See [`../repos/ik-ai-mock-interview-be/gotchas.md`](../repos/ik-ai-mock-intervie
 
 See [`../inbox/2026-12-10-stuck-interview-sweeper.md`](../inbox/2026-12-10-stuck-interview-sweeper.md) and [`../tickets/INV-1274.md`](../tickets/INV-1274.md).
 
+## Agent deploys: LiveKit CLI 3 needs `LIVEKIT_LEGACY_AUTH=1` (2026-12-29)
+
+The worker's deploy workflows install the latest CLI each run. From 3.0 the CLI refuses API-key login ("no user is signed in") unless `LIVEKIT_LEGACY_AUTH=1` is set; worker PR #44 sets it. A failed deploy also means changes to the env secret (`PROD_ENV_FILE`) are not live: updating the secret alone does nothing until a deploy succeeds. See [`inbox/2026-12-29-hints-saved-in-prod-and-tracking-audit.md`](../inbox/2026-12-29-hints-saved-in-prod-and-tracking-audit.md).
+
 ## Open questions
 
 - Confirm FE-side LiveKit secret can be removed (server-side token is the design).

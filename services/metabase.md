@@ -14,6 +14,8 @@ Metabase exposes the AIMI MySQL databases under these names:
 
 For any QA bug verification, pick **`Uptest DB`**. For a prod check, **`Uplevel`**.
 
+DB 22 is BigQuery: `Tech_ML_Projects.ai_mock_interviewer_analytics` holds AIMI frontend events (interview id in `path`, details in `event_data`). It can't be joined to the MySQL DBs in one card.
+
 ## How to find AIMI tables
 
 All AIMI tables are prefixed `ai_mock_interview*` (14 tables as of 2026-12-07). Common ones:
