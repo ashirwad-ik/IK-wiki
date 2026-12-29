@@ -117,3 +117,5 @@ Verbs: `seed`, `learn`, `fix`, `lint`, `rename`, `archive`.
 ## [2026-12-29] update | ai-mock-interview-fe-v2 | QA/production addresses for both brands (Dexity priority); INV-1479 QA findings and social login error format
 
 ## [2026-12-29] ship | ai-mock-interview-fe-v2 | INV-1479: sign-in after email code and social login errors, PR #66 to qa
+
+## [2026-12-29] update | ai-mock-interview-fe-v2 | INV-1479: country list and password rules PR open to qa
