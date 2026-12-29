@@ -30,6 +30,11 @@ Reusable traps in the V2 FE. See also `overview.md`.
 - **A web `access_token` cookie works as the Bearer for scan/approve** when testing without the mobile app; copy a fresh one from a logged-in window (stale ones give `Token has expired`). _(INV-1467)_
 - **Playwright reuses whatever is on :3000.** If another checkout's dev server holds it, run `PORT=3100 npx playwright test`; `mockBackend` only skips port 3000, and two specs (`auth-redirect` login, `public` session state) fail on other ports regardless of the change. _(INV-1467)_
 
+- **Device-link status after approval is `CONSUMED` with a `redirect`,** not `APPROVED`. Treat any reply carrying a `redirect` as approved. _(INV-1467)_
+- **Device-link `environment` is derived by auth from the create host:** `qa` on QA always; on prod `prod-dexity` for `*.dexity.com`, else `prod-ik` (`resolve_environment()` in auth `device_link/environment.py`). The create response does not return it, so the web computes it from its auth base URL and puts it in the QR as `?e=`. A wrong value gives `409 environment_mismatch`. _(INV-1467)_
+- **Approve `context` must include `product`** (`ai_mock_interview`) plus round/difficulty; auth turns it into the status `redirect`. _(INV-1467)_
+- **Don't let a local timer replace a scanned QR.** Once status is `SCANNED`, keep polling the same link until auth returns a final status. _(INV-1467)_
+
 ## Email code and phone number (INV-1479)
 
 - `ik-auth` `/emails/verify/` returns no tokens, so the user still has to log in after verifying. Blocked login is 403 with `details.email_verified: false` and does not send a code; the frontend calls resend.

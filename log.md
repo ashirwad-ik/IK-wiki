@@ -121,3 +121,5 @@ Verbs: `seed`, `learn`, `fix`, `lint`, `rename`, `archive`.
 ## [2026-12-29] update | ai-mock-interview-fe-v2 | INV-1479: country list and password rules PR open to qa
 
 ## [2026-12-29] ship | uplevel-livekit-worker | Hints saved in production, verified on 682394d7; LiveKit CLI 3 deploy fix; PDC-800 tracking audit
+
+## [2026-12-29] ship | ai-mock-interview-fe-v2 | INV-1467 done: /connect QR live and verified on prod; CONSUMED status, scanned-QR timer fix, ?e= environment (#62, #69) | INV-1467
