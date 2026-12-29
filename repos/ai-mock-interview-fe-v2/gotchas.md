@@ -35,3 +35,4 @@ Reusable traps in the V2 FE. See also `overview.md`.
 - `ik-auth` `/emails/verify/` returns no tokens, so the user still has to log in after verifying. Blocked login is 403 with `details.email_verified: false` and does not send a code; the frontend calls resend.
 - The phone page depends on an empty `phone_number` in the login response or social callback hash, not only on `phone_required`. A response without the field asks nobody.
 - Next 16.4.3 is flagged for moderate advisories. The first `next dev`/`next build` on a machine may exit 1 with an upgrade notice; rerunning continues.
+- When social login fails, `ik-auth` redirects with `?success=false` and puts `error_code`, `error_code_description` and `existing_provider` in the URL **hash**, not the query. "Missing access token" on the callback page meant this was ignored.

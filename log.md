@@ -113,3 +113,5 @@ Verbs: `seed`, `learn`, `fix`, `lint`, `rename`, `archive`.
 ## [2026-12-28] lint | tickets/INV-1436, INV-1449 | Production PRs (BE #71, BE #78, FE #59) confirmed merged on GitHub; status lines updated.
 
 ## [2026-12-29] ship | ai-mock-interview-fe-v2 | INV-1479: email code on sign-up and mandatory phone number on QA (#65)
+
+## [2026-12-29] update | ai-mock-interview-fe-v2 | QA/production addresses for both brands (Dexity priority); INV-1479 QA findings and social login error format

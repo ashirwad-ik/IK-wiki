@@ -17,7 +17,7 @@ Applies to `ik-ai-mock-interview-fe` and `ik-ai-mock-interview-be`. Confirmed by
 1. Create a feature branch named with the ticket key, based on `origin/qa`.
 2. Raise a PR into `qa`. The user merges it.
 3. The user runs the QA GitHub Action. BE: `build-qa` then `deploy-qa` (workflow_dispatch on `qa`). FE: `vercel-deploy` runs automatically on push to `qa`.
-4. Test on https://qa-mi.interviewkickstart.com.
+4. Test on https://qa-mi.dexity.com and https://qa-mi.interviewkickstart.com.
 5. Once verified, raise the **final, detailed PR into `production`**. Its branch is based on `origin/production`.
 6. A teammate reviews and approves.
 7. Run the production deploy action. BE: `build-prod` then `deploy-production` (workflow_dispatch on `production`). FE: `vercel-deploy` on push to `production`.
@@ -25,7 +25,7 @@ Applies to `ik-ai-mock-interview-fe` and `ik-ai-mock-interview-be`. Confirmed by
 
 ## FE v2 variant (`ai-mock-interview-fe-v2`)
 
-The live FE is `ikickstart/ai-mock-interview-fe-v2`, which has only `main` and `qa`. Same QA-first flow, but the final PR targets **`main`** (Vercel deploys `main` to production). QA URL: https://qa-mi-v2.interviewkickstart.com. The "ignore `main`" rule applies to the BE and the V1 FE only. See [`../repos/ai-mock-interview-fe-v2/overview.md`](../repos/ai-mock-interview-fe-v2/overview.md).
+The live FE is `ikickstart/ai-mock-interview-fe-v2`, which has only `main` and `qa`. Same QA-first flow, but the final PR targets **`main`** (Vercel deploys `main` to production). QA URLs: https://qa-mi.dexity.com and https://qa-mi.interviewkickstart.com (same app, two brands; Dexity takes priority on production). The "ignore `main`" rule applies to the BE and the V1 FE only. See [`../repos/ai-mock-interview-fe-v2/overview.md`](../repos/ai-mock-interview-fe-v2/overview.md).
 
 ## Branch-base rule
 

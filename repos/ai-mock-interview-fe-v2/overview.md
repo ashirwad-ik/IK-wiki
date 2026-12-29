@@ -5,7 +5,9 @@ AI Mock Interview **frontend V2**. This is the live FE repo. The older `ik-ai-mo
 - **Remote:** `ikickstart/ai-mock-interview-fe-v2`
 - **Branches:** `main`, `qa`. No `production` branch.
 - **Deploy:** `.github/workflows/vercel-deploy.yml` on `[qa, main]`. `main` deploys to production (`--prod`); `qa` deploys a preview.
-- **QA URL:** https://qa-mi.interviewkickstart.com and https://qa-mi.dexity.com (`qa-mi-v2` redirects here since 2026-12)
+- **QA URLs:** https://qa-mi.dexity.com and https://qa-mi.interviewkickstart.com (`qa-mi-v2` is the old address and redirects here).
+- **Production URLs:** https://mi.dexity.com and https://mi.interviewkickstart.com.
+- Both brands are the same app; the hostname picks the brand. **Dexity takes priority**, at least on production, so check it first.
 - **Release target:** PR to `qa` first, then final PR to **`main`**. See [`../../workflows/release-flow.md`](../../workflows/release-flow.md).
 - **Stack:** Next.js App Router, shadcn/ui (Dialog, Button, Textarea), @tanstack/react-query. `InterviewProvider` is in the root layout.
 - Endpoints live in `buildEndpoints(brand)` in `src/constants/apiConstants.ts`.
