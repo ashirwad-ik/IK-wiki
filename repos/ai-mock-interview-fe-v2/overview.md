@@ -5,7 +5,7 @@ AI Mock Interview **frontend V2**. This is the live FE repo. The older `ik-ai-mo
 - **Remote:** `ikickstart/ai-mock-interview-fe-v2`
 - **Branches:** `main`, `qa`. No `production` branch.
 - **Deploy:** `.github/workflows/vercel-deploy.yml` on `[qa, main]`. `main` deploys to production (`--prod`); `qa` deploys a preview.
-- **QA URL:** https://qa-mi-v2.interviewkickstart.com
+- **QA URL:** https://qa-mi.interviewkickstart.com and https://qa-mi.dexity.com (`qa-mi-v2` redirects here since 2026-12)
 - **Release target:** PR to `qa` first, then final PR to **`main`**. See [`../../workflows/release-flow.md`](../../workflows/release-flow.md).
 - **Stack:** Next.js App Router, shadcn/ui (Dialog, Button, Textarea), @tanstack/react-query. `InterviewProvider` is in the root layout.
 - Endpoints live in `buildEndpoints(brand)` in `src/constants/apiConstants.ts`.

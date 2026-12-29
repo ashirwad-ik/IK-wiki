@@ -29,3 +29,9 @@ Reusable traps in the V2 FE. See also `overview.md`.
 - **Device-link contract has undocumented required fields.** Sentinel create needs `product`; scan needs `environment`; approve needs `context`. The QA Swagger (`/api/docs/`) 404s from outside, so read the 400 error body. _(INV-1467)_
 - **A web `access_token` cookie works as the Bearer for scan/approve** when testing without the mobile app; copy a fresh one from a logged-in window (stale ones give `Token has expired`). _(INV-1467)_
 - **Playwright reuses whatever is on :3000.** If another checkout's dev server holds it, run `PORT=3100 npx playwright test`; `mockBackend` only skips port 3000, and two specs (`auth-redirect` login, `public` session state) fail on other ports regardless of the change. _(INV-1467)_
+
+## Email code and phone number (INV-1479)
+
+- `ik-auth` `/emails/verify/` returns no tokens, so the user still has to log in after verifying. Blocked login is 403 with `details.email_verified: false` and does not send a code; the frontend calls resend.
+- The phone page depends on an empty `phone_number` in the login response or social callback hash, not only on `phone_required`. A response without the field asks nobody.
+- Next 16.4.3 is flagged for moderate advisories. The first `next dev`/`next build` on a machine may exit 1 with an upgrade notice; rerunning continues.
