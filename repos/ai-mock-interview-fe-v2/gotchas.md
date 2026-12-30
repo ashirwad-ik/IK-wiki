@@ -45,3 +45,10 @@ Reusable traps in the V2 FE. See also `overview.md`.
 - **Only leads get the lead form popup.** `user-info.is_gql_filled` is true/false for `LEAD` and null for `UPLEVEL` (learner) and `CANDIDATE` (non-learner with an invite). Anything that relies on the popup misses the other two.
 - **The lead form is a hosted script** (`NEXT_PUBLIC_IK_FORM_EMBED_URL`, repo `ik-embeddable-form`). `onSuccess` fires only after every step is finished, with `result.data.phoneNumberFull`. It can fail to load (ad blocker, network), so keep a fallback. Browser tests use a stand-in, so check the real form on QA.
 - **Production PRs: branch from `main` and take only the ticket's commits.** `qa` holds many unreleased changes. To prove nothing else came along, compare the PR's files and changed lines with the ticket's own commits.
+
+## Analytics
+
+- **QA and production events go to different BigQuery datasets** (Metabase database 22): QA is `Dummy.ai_mock_interviewer_analytics`, production is `Tech_ML_Projects.ai_mock_interviewer_analytics`. _(INV-1485)_
+- **`is_staff` lives in `event_data`** (`@interviewkickstart.com` / `@dexity.com` = true). Missing means unknown (guest, or details not loaded), not learner. To drop staff, exclude every `sub` with at least one `is_staff: true` event. Past events are not relabelled. _(INV-1485)_
+- **Open pages keep running the old version after a deploy.** When checking a new event field on QA, wait for the `vercel-deploy` run to finish, then reload before testing. _(INV-1485)_
+- **Running Playwright without `.env.local`:** export the placeholder `env:` block from `.github/workflows/ci.yml`, or most signed-in specs fail. After switching a checkout between `qa` and `main`, clear `.next` or type check fails on stale route types. _(INV-1485)_

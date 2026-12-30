@@ -133,3 +133,4 @@ Verbs: `seed`, `learn`, `fix`, `lint`, `rename`, `archive`.
 ## [2026-12-30] learn | services/sentinel, services/metabase | ik-auth production vs qa behaviour, Salesforce phone-only holds, ik-auth databases and encrypted emails
 
 ## [2026-12-30] lint | services/sentinel, fe-v2 gotchas | Sentinel's repo is ik-auth (open question closed); user is signed in automatically after the email code
+- 2026-12-31 — INV-1485 staff flag on analytics events: QA checked, production PR open; added Analytics gotchas for ai-mock-interview-fe-v2 ([digest](inbox/2026-12-31-analytics-staff-flag.md)).
