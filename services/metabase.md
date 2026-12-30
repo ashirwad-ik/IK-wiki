@@ -14,6 +14,10 @@ Metabase exposes the AIMI MySQL databases under these names:
 
 For any QA bug verification, pick **`Uptest DB`**. For a prod check, **`Uplevel`**.
 
+`ik-auth` has its own Postgres databases: `IK Auth - QA` (id 24) and `IK Auth - Prod` (id 28). Useful tables: `users`, `user_applications` (`source_app`), `sso_users`, `user_system_links` (Salesforce status and `last_error`).
+
+**Emails are encrypted** in both `ik-auth` `users` and `ai_mock_interview_user_data`, so filtering by email returns nothing even when the account exists. Match by account id (`ai_mock_interview_user_data.sub` = `ik-auth` `users.id`) or creation time. The phone number is readable in `ai_mock_interview_user_data` but encrypted in `ik-auth`, where you can only confirm that one is saved.
+
 DB 22 is BigQuery: `Tech_ML_Projects.ai_mock_interviewer_analytics` holds AIMI frontend events (interview id in `path`, details in `event_data`). It can't be joined to the MySQL DBs in one card.
 
 ## How to find AIMI tables

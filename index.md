@@ -34,7 +34,7 @@ Catalog. One line per page. Start here.
 
 - [`services/cognito.md`](services/cognito.md) — Cognito JWT verification.
 - [`services/livekit.md`](services/livekit.md) — Real-time rooms, tokens, webhooks, hitch cascade.
-- [`services/sentinel.md`](services/sentinel.md) — Auth service (login, cookies).
+- [`services/sentinel.md`](services/sentinel.md) — Auth service (`ik-auth` repo): login, cookies, `source_app`, account and Salesforce sync behaviour.
 - [`services/s3.md`](services/s3.md) — Transcript storage.
 - [`services/dynamodb.md`](services/dynamodb.md) — Reports + user metadata.
 - [`services/sentry.md`](services/sentry.md) — Error tracking (FE).
@@ -69,7 +69,7 @@ Catalog. One line per page. Start here.
 - [`inbox/2026-12-22-inv-1291-resume.md`](inbox/2026-12-22-inv-1291-resume.md) — Resume QA delivery and inline formatting follow-up.
 - [`tickets/INV-1291.md`](tickets/INV-1291.md) — Career Tools Resume section FE + integration (Ashirwad). QA delivery through PR #16, plus the inline formatting backlog.
 - [`tickets/INV-1467.md`](tickets/INV-1467.md) — /connect scan-to-log-in QR (Done, live on prod): device-link, `?e=` environment, PRs #60–#69.
-- [`tickets/INV-1479.md`](tickets/INV-1479.md) — email code on sign-up + mandatory phone number: PR #65 on QA, production pending.
+- [`tickets/INV-1479.md`](tickets/INV-1479.md) — email code on sign-up + mandatory phone number: tested on QA, production PR #74 open.
   - [`tickets/INV-1291-session-2026-12-17.md`](tickets/INV-1291-session-2026-12-17.md) — fresh-agent handoff: current worktree state, in-flight uncommitted work (artifact-style editor rewrite, sticky layout, MoreTools placement, mock resumes, target-context page), QA parser blocker, standing user rules.
 - [`tickets/INV-1248.md`](tickets/INV-1248.md) — Resume bold text, profile links, project GitHub link (Ashirwad). On `qa`; production PRs FE #25, BE #15.
 - [`tickets/INV-1273.md`](tickets/INV-1273.md) — Career Tools Network jobs from Up Level (Ashirwad). Backend PR open to `qa`; the Up Level feed is not built yet.

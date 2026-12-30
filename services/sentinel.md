@@ -21,6 +21,14 @@ IK's own authentication service. Owns login/sign-up/password reset/token refresh
 | QA | `https://qa-auth.interviewkickstart.com` |
 | Prod | `https://auth.interviewkickstart.com` |
 
+## Behaviour worth knowing (read from the `ik-auth` code, 2026-12-30)
+
+- **`source_app` is on `qa`, not yet on `production`.** Production ignores the field rather than rejecting it, so sign-up and login should still work, but the app is not recorded.
+- **`/auth/users/me/`:** production has only `PATCH` (saves email or phone) and `DELETE` (soft-deletes the account). `GET` is on `qa` and returns 404 while `ID_SYNC_ENABLED` is off. Without it, the AI Mock Interview frontend can't look up a missing number for users who are already logged in; they are asked at their next login.
+- **Social accounts:** an email registered with Google can't be joined by LinkedIn, Meta or Apple. This is deliberate and shows as "Account already exists".
+- **Salesforce sync can hold an account.** If the phone number matches an existing customer but the email doesn't, `user_system_links` is `failed` with `held: phone-only match to customer …`. Seen once on QA; whether that is the intended result for real users is a question for the auth team.
+- To check saved data, see [`metabase.md`](metabase.md).
+
 ## Not in this wiki
 
-Sentinel itself is a separate repo/service outside the AI Mock Interview scope. Point agents to it when context extends there. **Open question for manager:** which repo owns Sentinel.
+Sentinel's own internals. It is a separate Django service in the `ikickstart/ik-auth` repo (branches `qa`, `production`); read it there when context extends that far.

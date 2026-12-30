@@ -37,8 +37,11 @@ Reusable traps in the V2 FE. See also `overview.md`.
 
 ## Email code and phone number (INV-1479)
 
-- `ik-auth` `/emails/verify/` returns no tokens, so the user still has to log in after verifying. Blocked login is 403 with `details.email_verified: false` and does not send a code; the frontend calls resend.
+- `ik-auth` `/emails/verify/` returns no tokens, so the frontend logs the user in itself after a correct code. Blocked login is 403 with `details.email_verified: false` and does not send a code; the frontend calls resend.
 - The phone page depends on an empty `phone_number` in the login response or social callback hash, not only on `phone_required`. A response without the field asks nobody.
 - Next 16.4.3 is flagged for moderate advisories. The first `next dev`/`next build` on a machine may exit 1 with an upgrade notice; rerunning continues.
 - When social login fails, `ik-auth` redirects with `?success=false` and puts `error_code`, `error_code_description` and `existing_provider` in the URL **hash**, not the query. "Missing access token" on the callback page meant this was ignored.
 - `ik-auth` password rules (QA and production): 8+ characters, uppercase, lowercase, digit, and one of `!@#$%^&*(),.?":{}|<>` (`-` and `_` do not count). Mirrored in `src/lib/password.ts`; change both together.
+- **Only leads get the lead form popup.** `user-info.is_gql_filled` is true/false for `LEAD` and null for `UPLEVEL` (learner) and `CANDIDATE` (non-learner with an invite). Anything that relies on the popup misses the other two.
+- **The lead form is a hosted script** (`NEXT_PUBLIC_IK_FORM_EMBED_URL`, repo `ik-embeddable-form`). `onSuccess` fires only after every step is finished, with `result.data.phoneNumberFull`. It can fail to load (ad blocker, network), so keep a fallback. Browser tests use a stand-in, so check the real form on QA.
+- **Production PRs: branch from `main` and take only the ticket's commits.** `qa` holds many unreleased changes. To prove nothing else came along, compare the PR's files and changed lines with the ticket's own commits.
