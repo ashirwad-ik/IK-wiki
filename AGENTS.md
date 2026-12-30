@@ -8,6 +8,13 @@ Whenever a request or thread needs context, look here **before** analyzing a cod
 
 This wiki is **near** source of truth, not gospel: the current best understanding, good to lead with — but **live code / live Jira / live Confluence / real behaviour are ground truth.** When something matters, verify against the live source; if they conflict, the live source wins and you fix the stale page in the same pass. "Not in the wiki" means *go look*, not *doesn't exist*.
 
+## Code review learnings (read and add)
+
+`workflows/code-review-learnings.md` is the central list of what reviewers taught us, for every IK repo.
+
+- **Read it** before writing code in an IK repo, before raising a PR, and at the start of any code review. Go through its checklist.
+- **Add to it** whenever a PR of ours gets review comments, in the same session that addresses them, without being asked. Write the general learning, not the specific bug. Then run the update cycle in `CLAUDE.md`.
+
 ## Essentials (full detail in `CLAUDE.md`)
 
 - **Never write a secret value here** — variable names and where the value lives only.

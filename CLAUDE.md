@@ -35,6 +35,13 @@ Four triggers. All of them fire the same update cycle. No cron, no background jo
 
 **Model:** Haiku 5.5 at medium for these writes. They are classification + merging.
 
+## Code review learnings (read and add)
+
+`workflows/code-review-learnings.md` is the central list of what reviewers taught us, for every IK repo.
+
+- **Read it** before writing code in an IK repo, before raising a PR, and at the start of any code review. Go through its checklist.
+- **Add to it** whenever a PR of ours gets review comments, in the same session that addresses them, without being asked. Write the general learning, not the specific bug. Then run the update cycle above.
+
 ## Lint
 
 - **Opportunistic (do this yourself, no asking):** if while updating a page you spot a contradiction with another page, a stale date, or a broken wikilink, fix it in the same cycle and add a `lint |` line to `log.md`.

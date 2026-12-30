@@ -27,6 +27,7 @@ Catalog. One line per page. Start here.
 - [`workflows/release-flow.md`](workflows/release-flow.md) — QA-first release flow, branch-base rule, CI gate, Jira mapping.
 - [`workflows/story-pointing.md`](workflows/story-pointing.md) — Story pointing guide (0.25–3 SP). Source: Confluence PM.
 - [`workflows/ticket-descriptions.md`](workflows/ticket-descriptions.md) — When to update a Jira description; required sections; sizing-justification template; handling the SDLC bot.
+- [`workflows/code-review-learnings.md`](workflows/code-review-learnings.md) — **Read before writing code, raising a PR or reviewing code.** Checklist and learnings from PR review comments, all repos.
 - [`workflows/automation-gate.md`](workflows/automation-gate.md) — The rebase trap: green MR to `main` blocked by E2E gate; why SHAs change on rebase; how to re-promote through staging.
 
 ## Services
