@@ -48,6 +48,12 @@ The deploy only ships the ECS task image. **DevOps runs the migration manually**
 
 Flag the migration explicitly in the PR description so DevOps picks it up.
 
+Re-checked 2026-12-31 (INV-1471): `build-qa.yml` builds/pushes the image, `deploy-qa.yml` swaps the ECS task image, the Dockerfile `CMD` is plain `uvicorn`, and nothing calls `migration_helper`/`upgrade_database` at startup. `MIGRATION_CUTOVER` is the real-deploy switch, not a DB migration. Merging to `qa` does not deploy, so the safe order is: merge → DevOps runs the migration → build-qa → deploy-qa. (The ECS task definition lives in AWS and could override the command; not visible from the repo.)
+
+## MySQL: a downgrade can't drop an index a foreign key uses
+
+`op.drop_index` on the FK column's index before `op.drop_table` fails with error 1553. Drop the table directly (its indexes go with it). Found while testing migration `021` (INV-1471) up/down on local MySQL; `017`'s downgrade has the same shape.
+
 ## `commit-lint` CI is a branch-name regex, not commit-message
 
 The job name is misleading. The actual check is:
