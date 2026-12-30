@@ -16,7 +16,8 @@ QA site: `uptest.interviewkickstart.com`. Production site: `uplevel.interviewkic
 - A QA-only default in `uplevel/settings.py` is accepted by the team for non-sensitive QA access. Guard it by environment, so production stays empty and refuses calls.
 
 ## Server-to-server endpoints
-- Pattern: `X-Internal-Api-Key` compared (constant time) with one dedicated setting per caller; an empty setting refuses every call. Examples: `partner_integrations` internal view, `upsurge/internal_views.py`.
+- Pattern: `X-Internal-Api-Key` compared (constant time) with one dedicated setting per caller; an empty setting refuses every call. Examples: `partner_integrations` internal view, `upsurge/authentication.py`.
+- Reviewers expect: PRs to `master` (not `production`), key checks as a DRF authentication class in the app's `authentication.py`, serializers in `serializers.py`, viewsets instead of `APIView`.
 - Sentry already filters the `X-Internal-Api-Key` header (`uplevel/sentry_utils.py`).
 - **An unknown URL answers 200 with an HTML "page does not exist" page, not 404.** To see whether an endpoint is deployed, check for JSON: a keyed endpoint answers 403 JSON without its key.
 - `api/public/v1/job` allows writes and returns recruiter details: do not give it to other apps.
