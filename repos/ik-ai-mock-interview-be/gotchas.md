@@ -135,3 +135,11 @@ All three surface to the client only as `{"code":"UNEXPECTED_ERROR","message":"S
 - **`Depends(get_service(Service))`, no lambda:** `get_service(Service)` already returns a FastAPI dependency. `Depends(lambda: get_service(Service))` injects the function, giving `AttributeError: 'function' object has no attribute ...`.
 - **Route prefix:** use the short path `/interview/{id}/...` to match the FE and other routes, not `/user/{user_id}/...`.
 - Sentry: check only after `deploy-qa` and after hitting the endpoint. Unrelated noise: `/auth/refresh` NotAuthorized (token expiry).
+
+## `ai_mock_interview_questions_asked` statuses (INV-1486, PRs open 2026-12-31)
+
+- `PLANNED` = saved at launch and never reached. The worker reports the rest when the interview ends: `COMPLETED` = the learner replied (not that the answer was right), `ASKED` = no spoken reply, `SKIPPED` = passed over.
+- `asked_at` is the launch time for `PLANNED` and `SKIPPED` rows, and for every row saved before this change. Filter by status before using it as a real time.
+- Question selection treats every status as seen, so a learner is steered away from planned questions they were never asked. Left as is.
+- Guests get no `PLANNED` rows at launch, so their interviews only have rows for questions that were asked.
+- Local tests need `DATABASE_URL` set to a SQLite file holding `learning_topic` and `authentication_user` tables, because `tests/conftest.py` imports the models.

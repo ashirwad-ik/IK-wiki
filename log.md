@@ -135,3 +135,4 @@ Verbs: `seed`, `learn`, `fix`, `lint`, `rename`, `archive`.
 ## [2026-12-30] lint | services/sentinel, fe-v2 gotchas | Sentinel's repo is ik-auth (open question closed); user is signed in automatically after the email code
 - 2026-12-31 — INV-1485 staff flag on analytics events: QA checked, production PR open; added Analytics gotchas for ai-mock-interview-fe-v2 ([digest](inbox/2026-12-31-analytics-staff-flag.md)).
 - 2026-12-31 — INV-1471: hard stop proven on QA; Sphere workspace tracking PR (#83, migration 021) and FE time-up view (#77) open; re-confirmed migrations are manual; MySQL FK-index downgrade gotcha ([digest](inbox/2026-12-31-INV-1471-hard-stop-and-sphere-workspaces.md)).
+- 2026-12-31 — INV-1486: question tracking (backend #84, worker #47) open into qa; documented question statuses ([digest](inbox/2026-12-31-question-tracking.md)).

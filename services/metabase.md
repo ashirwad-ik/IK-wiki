@@ -27,7 +27,7 @@ All AIMI tables are prefixed `ai_mock_interview*` (14 tables as of 2026-12-07). 
 - `ai_mock_interviews` — one row per interview.
 - `ai_mock_interview_hints` — hints saved per interview.
 - `ai_mock_interview_feedbacks` — post-interview candidate feedback.
-- `ai_mock_interview_questions_asked` — questions the AI asked.
+- `ai_mock_interview_questions_asked` — planned questions, with what happened to each (statuses: see the backend gotchas page).
 - `ai_mock_interview_rounds` — round-level breakdown.
 
 Browse: Metabase sidebar → **Browse data** → `Uptest DB` → search `ai_mock_interview`.
